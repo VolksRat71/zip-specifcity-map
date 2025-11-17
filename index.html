@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIP Code Hierarchy Map Viewer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { background-color: #0f0f0f; }
+  </style>
+</head>
+
+<body class="text-gray-200 font-sans min-h-screen">
+
+  <!-- Page container -->
+  <div class="max-w-5xl mx-auto p-6">
+
+    <!-- Header -->
+    <h1 class="text-3xl font-bold mb-6 text-center text-white">
+      ZIP Code Hierarchy Map Viewer
+    </h1>
+
+    <!-- Toggle Buttons -->
+    <div class="flex justify-center mb-6 space-x-3">
+      <button id="staticBtn"
+        class="px-4 py-2 rounded-xl bg-gray-800 text-gray-200 hover:bg-gray-700 transition">
+        Static Map
+      </button>
+      <button id="interactiveBtn"
+        class="px-4 py-2 rounded-xl bg-gray-800 text-gray-200 hover:bg-gray-700 transition">
+        Interactive Map
+      </button>
+    </div>
+
+    <!-- Static Map Section -->
+    <div id="staticSection" class="block">
+      <a href="https://www.caliper.com/featured-maps/maptitude-zip-code-hierarchy-map.html" target="_blank">
+        <img
+          src="https://www.caliper.com/featured-maps/maptitude-zip-code-hierarchy-map.webp"
+          alt="Maptitude ZIP Code Hierarchy Map"
+          class="w-full rounded-xl shadow-lg"
+        />
+      </a>
+
+      <p class="text-sm text-gray-400 mt-4 flex items-center space-x-2">
+        <img alt="Maptitude Logo" height="19"
+          src="https://www.caliper.com/graphics/maptitude-logo.svg" width="19" />
+        <span>© Caliper. <strong><a class="text-white underline" target="_blank"
+          href="https://www.caliper.com/maptitude/mapping-software.htm">Maptitude® mapping software</a>.</strong></span>
+      </p>
+    </div>
+
+    <!-- Interactive Map Section -->
+    <div id="interactiveSection" class="hidden">
+      <iframe
+        src="https://online.caliper.com/mas-637-svn-261-lyc/maps/lx25x325000t30ao30o3"
+        title="Maptitude Online Interactive map of ZIP Codes"
+        class="w-full h-[720px] rounded-xl shadow-xl border border-gray-700"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Toggle Script -->
+  <script>
+    const staticBtn = document.getElementById("staticBtn");
+    const interactiveBtn = document.getElementById("interactiveBtn");
+
+    const staticSection = document.getElementById("staticSection");
+    const interactiveSection = document.getElementById("interactiveSection");
+
+    staticBtn.onclick = () => {
+      staticSection.classList.remove("hidden");
+      interactiveSection.classList.add("hidden");
+      staticBtn.classList.add("bg-gray-700");
+      interactiveBtn.classList.remove("bg-gray-700");
+    };
+
+    interactiveBtn.onclick = () => {
+      staticSection.classList.add("hidden");
+      interactiveSection.classList.remove("hidden");
+      interactiveBtn.classList.add("bg-gray-700");
+      staticBtn.classList.remove("bg-gray-700");
+    };
+  </script>
+
+</body>
+</html>
